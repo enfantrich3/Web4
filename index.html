@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Погода</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__title">Погода</h1>
+        <button class="btn" id="refresh-btn" type="button">Обновить</button>
+    </header>
+
+    <main class="main">
+        <nav class="tabs">
+            <ul class="tabs__list" id="tabs"></ul>
+            <button class="btn btn--add" id="add-city-btn" type="button">+ Добавить город</button>
+        </nav>
+
+        <section class="weather" id="weather">
+            <div class="loader hidden" id="loader">Загрузка...</div>
+            <div class="error hidden" id="error">
+                <p id="error-text">Не удалось загрузить прогноз</p>
+            </div>
+            <div class="weather__content hidden" id="weather-content">
+                <h2 class="weather__city" id="city-name"></h2>
+                <div class="days" id="days"></div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal hidden" id="modal">
+        <div class="modal__window">
+            <h2 class="modal__title">Добавить город</h2>
+            <form class="city-form" id="city-form" autocomplete="off">
+                <div class="city-form__field">
+                    <input class="city-form__input" id="city-input" type="text" placeholder="Введите город">
+                    <ul class="suggestions hidden" id="suggestions"></ul>
+                    <p class="city-form__error" id="city-error"></p>
+                </div>
+                <div class="city-form__buttons">
+                    <button class="btn" type="submit">Добавить</button>
+                    <button class="btn btn--secondary" id="close-modal" type="button">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
