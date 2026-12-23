@@ -235,3 +235,90 @@ body {
     display: flex;
     gap: 10px;
 }
+
+@media (max-width: 768px) {
+    .header__title {
+        font-size: 26px;
+    }
+
+    .tabs {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tabs__list {
+        padding-bottom: 5px;
+    }
+
+    .weather {
+        padding: 20px;
+    }
+
+    .days {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 15px;
+    }
+
+    .header__title {
+        font-size: 22px;
+    }
+
+    .btn {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+
+    .main {
+        padding: 0 15px 30px;
+    }
+
+    .weather {
+        padding: 15px;
+        min-height: 200px;
+    }
+
+    .weather__city {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    .days {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .day {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 15px;
+        text-align: left;
+    }
+
+    .day__date,
+    .day__icon,
+    .day__temp {
+        margin-bottom: 0;
+    }
+
+    .day__icon {
+        font-size: 32px;
+    }
+
+    .day__temp {
+        font-size: 18px;
+    }
+
+    .day__desc {
+        display: none;
+    }
+
+    .city-form__buttons {
+        flex-direction: column;
+    }
+}
