@@ -37,4 +37,28 @@ async function loadWeather(city) {
     renderWeather(city.name, data);
 }
 
-loadWeather({ name: 'Москва', lat: 55.75, lon: 37.62 });
+function getPosition() {
+    return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) {
+            reject(new Error('Геолокация не поддерживается'));
+            return;
+        }
+        navigator.geolocation.getCurrentPosition(resolve, reject);
+    });
+}
+
+async function init() {
+    try {
+        const position = await getPosition();
+        const city = {
+            name: 'Текущее местоположение',
+            lat: position.coords.latitude,
+            lon: position.coords.longitude
+        };
+        loadWeather(city);
+    } catch (err) {
+        console.log('Нет доступа к геолокации:', err.message);
+    }
+}
+
+init();
