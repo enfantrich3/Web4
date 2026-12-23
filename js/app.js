@@ -1,11 +1,27 @@
 const weatherContent = document.getElementById('weather-content');
 const cityName = document.getElementById('city-name');
 const daysList = document.getElementById('days');
+const loader = document.getElementById('loader');
+const errorBlock = document.getElementById('error');
+const errorText = document.getElementById('error-text');
+
+function showLoading() {
+    loader.classList.remove('hidden');
+    errorBlock.classList.add('hidden');
+    weatherContent.classList.add('hidden');
+}
+
+function showError(message) {
+    errorText.textContent = message;
+    errorBlock.classList.remove('hidden');
+    loader.classList.add('hidden');
+    weatherContent.classList.add('hidden');
+}
 
 function formatDay(dateStr, index) {
     if (index === 0) return 'Сегодня';
     if (index === 1) return 'Завтра';
-    const date = new Date(dateStr);
+    const date = new Date(dateStr + 'T00:00');
     return date.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
@@ -29,12 +45,19 @@ function renderWeather(name, data) {
         daysList.append(card);
     });
 
+    loader.classList.add('hidden');
+    errorBlock.classList.add('hidden');
     weatherContent.classList.remove('hidden');
 }
 
 async function loadWeather(city) {
-    const data = await getWeather(city.lat, city.lon);
-    renderWeather(city.name, data);
+    showLoading();
+    try {
+        const data = await getWeather(city.lat, city.lon);
+        renderWeather(city.name, data);
+    } catch (err) {
+        showError('Не удалось загрузить прогноз. Проверьте подключение к интернету');
+    }
 }
 
 function getPosition() {
@@ -48,6 +71,7 @@ function getPosition() {
 }
 
 async function init() {
+    showLoading();
     try {
         const position = await getPosition();
         const city = {
@@ -57,7 +81,7 @@ async function init() {
         };
         loadWeather(city);
     } catch (err) {
-        console.log('Нет доступа к геолокации:', err.message);
+        showError('Нет доступа к геолокации');
     }
 }
 
