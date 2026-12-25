@@ -9,6 +9,10 @@ const cityForm = document.getElementById('city-form');
 const cityInput = document.getElementById('city-input');
 const cityError = document.getElementById('city-error');
 const closeModalBtn = document.getElementById('close-modal');
+const suggestionsList = document.getElementById('suggestions');
+
+let selectedCity = null;
+let searchTimer = null;
 
 function showLoading() {
     loader.classList.remove('hidden');
@@ -78,6 +82,8 @@ function getPosition() {
 function openModal() {
     cityInput.value = '';
     cityError.textContent = '';
+    selectedCity = null;
+    hideSuggestions();
     modal.classList.remove('hidden');
     cityInput.focus();
 }
@@ -88,10 +94,70 @@ function closeModal() {
 
 closeModalBtn.addEventListener('click', closeModal);
 
+function hideSuggestions() {
+    suggestionsList.innerHTML = '';
+    suggestionsList.classList.add('hidden');
+}
+
+function getCityLabel(city) {
+    return [city.name, city.admin1, city.country].filter(Boolean).join(', ');
+}
+
+function showSuggestions(cities) {
+    suggestionsList.innerHTML = '';
+    if (cities.length === 0) {
+        hideSuggestions();
+        return;
+    }
+
+    cities.forEach(city => {
+        const item = document.createElement('li');
+        item.className = 'suggestions__item';
+        item.textContent = getCityLabel(city);
+        item.addEventListener('click', () => {
+            selectedCity = city;
+            cityInput.value = city.name;
+            hideSuggestions();
+        });
+        suggestionsList.append(item);
+    });
+
+    suggestionsList.classList.remove('hidden');
+}
+
+cityInput.addEventListener('input', () => {
+    selectedCity = null;
+    clearTimeout(searchTimer);
+
+    const text = cityInput.value.trim();
+    if (text.length < 2) {
+        hideSuggestions();
+        return;
+    }
+
+    searchTimer = setTimeout(async () => {
+        try {
+            const cities = await searchCities(text);
+            showSuggestions(cities);
+        } catch (err) {
+            hideSuggestions();
+        }
+    }, 300);
+});
+
+document.addEventListener('click', (e) => {
+    if (!cityForm.contains(e.target)) {
+        hideSuggestions();
+    }
+});
+
 cityForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const results = await searchCities(cityInput.value.trim());
-    const found = results[0];
+    let found = selectedCity;
+    if (!found) {
+        const results = await searchCities(cityInput.value.trim());
+        found = results[0];
+    }
     closeModal();
     loadWeather({ name: found.name, lat: found.latitude, lon: found.longitude });
 });
