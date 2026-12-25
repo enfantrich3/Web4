@@ -4,6 +4,11 @@ const daysList = document.getElementById('days');
 const loader = document.getElementById('loader');
 const errorBlock = document.getElementById('error');
 const errorText = document.getElementById('error-text');
+const modal = document.getElementById('modal');
+const cityForm = document.getElementById('city-form');
+const cityInput = document.getElementById('city-input');
+const cityError = document.getElementById('city-error');
+const closeModalBtn = document.getElementById('close-modal');
 
 function showLoading() {
     loader.classList.remove('hidden');
@@ -70,6 +75,27 @@ function getPosition() {
     });
 }
 
+function openModal() {
+    cityInput.value = '';
+    cityError.textContent = '';
+    modal.classList.remove('hidden');
+    cityInput.focus();
+}
+
+function closeModal() {
+    modal.classList.add('hidden');
+}
+
+closeModalBtn.addEventListener('click', closeModal);
+
+cityForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const results = await searchCities(cityInput.value.trim());
+    const found = results[0];
+    closeModal();
+    loadWeather({ name: found.name, lat: found.latitude, lon: found.longitude });
+});
+
 async function init() {
     showLoading();
     try {
@@ -81,7 +107,8 @@ async function init() {
         };
         loadWeather(city);
     } catch (err) {
-        showError('Нет доступа к геолокации');
+        showError('Нет доступа к геолокации. Введите город вручную');
+        openModal();
     }
 }
 

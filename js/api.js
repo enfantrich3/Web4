@@ -1,4 +1,5 @@
 const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast';
+const GEO_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 
 async function getWeather(lat, lon) {
     const params = new URLSearchParams({
@@ -28,4 +29,21 @@ function getWeatherInfo(code) {
     if (code === 85 || code === 86) return { icon: '🌨️', text: 'Снегопад' };
     if (code >= 95) return { icon: '⛈️', text: 'Гроза' };
     return { icon: '🌡️', text: 'Нет данных' };
+}
+
+async function searchCities(name) {
+    const params = new URLSearchParams({
+        name: name,
+        count: 10,
+        language: 'ru',
+        format: 'json'
+    });
+
+    const response = await fetch(`${GEO_URL}?${params}`);
+    if (!response.ok) {
+        throw new Error('Ошибка сервера: ' + response.status);
+    }
+    const data = await response.json();
+    if (!data.results) return [];
+    return data.results.filter(item => item.feature_code && item.feature_code.startsWith('PPL'));
 }
