@@ -205,8 +205,38 @@ function renderTabs() {
             tab.classList.add('tabs__item--active');
         }
         tab.textContent = city.name;
+        tab.addEventListener('click', () => selectCity(index));
+
+        if (index > 0) {
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'tabs__remove';
+            removeBtn.type = 'button';
+            removeBtn.textContent = '×';
+            removeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                removeCity(index);
+            });
+            tab.append(removeBtn);
+        }
+
         tabsList.append(tab);
     });
+}
+
+function selectCity(index) {
+    if (index === activeIndex) return;
+    activeIndex = index;
+    renderTabs();
+    loadWeather(cities[activeIndex]);
+}
+
+function removeCity(index) {
+    cities.splice(index, 1);
+    if (activeIndex >= index) {
+        activeIndex = Math.max(activeIndex - 1, 0);
+    }
+    renderTabs();
+    loadWeather(cities[activeIndex]);
 }
 
 function addCity(city) {
