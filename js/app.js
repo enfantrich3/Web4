@@ -10,7 +10,11 @@ const cityInput = document.getElementById('city-input');
 const cityError = document.getElementById('city-error');
 const closeModalBtn = document.getElementById('close-modal');
 const suggestionsList = document.getElementById('suggestions');
+const tabsList = document.getElementById('tabs');
+const addCityBtn = document.getElementById('add-city-btn');
 
+let cities = [];
+let activeIndex = 0;
 let selectedCity = null;
 let searchTimer = null;
 
@@ -182,20 +186,47 @@ cityForm.addEventListener('submit', async (e) => {
         return;
     }
 
+    const exists = cities.some(city => city.lat === found.latitude && city.lon === found.longitude);
+    if (exists) {
+        setCityError('Этот город уже добавлен');
+        return;
+    }
+
     closeModal();
-    loadWeather({ name: found.name, lat: found.latitude, lon: found.longitude });
+    addCity({ name: found.name, lat: found.latitude, lon: found.longitude });
 });
+
+function renderTabs() {
+    tabsList.innerHTML = '';
+    cities.forEach((city, index) => {
+        const tab = document.createElement('li');
+        tab.className = 'tabs__item';
+        if (index === activeIndex) {
+            tab.classList.add('tabs__item--active');
+        }
+        tab.textContent = city.name;
+        tabsList.append(tab);
+    });
+}
+
+function addCity(city) {
+    cities.push(city);
+    activeIndex = cities.length - 1;
+    renderTabs();
+    loadWeather(city);
+}
+
+addCityBtn.addEventListener('click', openModal);
 
 async function init() {
     showLoading();
     try {
         const position = await getPosition();
-        const city = {
+        addCity({
             name: 'Текущее местоположение',
             lat: position.coords.latitude,
             lon: position.coords.longitude
-        };
-        loadWeather(city);
+        });
     } catch (err) {
         showError('Нет доступа к геолокации. Введите город вручную');
         openModal();
