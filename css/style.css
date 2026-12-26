@@ -201,6 +201,11 @@ body {
     border-color: #2f6fd6;
 }
 
+.city-form__input--error,
+.city-form__input--error:focus {
+    border-color: #d93838;
+}
+
 .city-form__error {
     min-height: 18px;
     margin-top: 6px;

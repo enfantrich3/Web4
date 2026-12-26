@@ -81,7 +81,7 @@ function getPosition() {
 
 function openModal() {
     cityInput.value = '';
-    cityError.textContent = '';
+    setCityError('');
     selectedCity = null;
     hideSuggestions();
     modal.classList.remove('hidden');
@@ -127,6 +127,7 @@ function showSuggestions(cities) {
 
 cityInput.addEventListener('input', () => {
     selectedCity = null;
+    setCityError('');
     clearTimeout(searchTimer);
 
     const text = cityInput.value.trim();
@@ -151,13 +152,36 @@ document.addEventListener('click', (e) => {
     }
 });
 
+function setCityError(message) {
+    cityError.textContent = message;
+    cityInput.classList.toggle('city-form__input--error', message !== '');
+}
+
 cityForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const text = cityInput.value.trim();
+
+    if (text === '') {
+        setCityError('Введите название города');
+        return;
+    }
+
     let found = selectedCity;
     if (!found) {
-        const results = await searchCities(cityInput.value.trim());
-        found = results[0];
+        try {
+            const results = await searchCities(text);
+            found = results.find(city => city.name.toLowerCase() === text.toLowerCase());
+        } catch (err) {
+            setCityError('Не удалось проверить город, попробуйте еще раз');
+            return;
+        }
     }
+
+    if (!found) {
+        setCityError('Такой город не найден. Выберите город из списка');
+        return;
+    }
+
     closeModal();
     loadWeather({ name: found.name, lat: found.latitude, lon: found.longitude });
 });
