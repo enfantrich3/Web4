@@ -44,6 +44,11 @@ body {
     background-color: #2459b0;
 }
 
+.btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
 .btn--add {
     background-color: #fff;
     color: #2f6fd6;

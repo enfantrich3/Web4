@@ -12,6 +12,7 @@ const closeModalBtn = document.getElementById('close-modal');
 const suggestionsList = document.getElementById('suggestions');
 const tabsList = document.getElementById('tabs');
 const addCityBtn = document.getElementById('add-city-btn');
+const refreshBtn = document.getElementById('refresh-btn');
 
 let cities = [];
 let activeIndex = 0;
@@ -250,6 +251,16 @@ function addCity(city) {
 }
 
 addCityBtn.addEventListener('click', openModal);
+
+refreshBtn.addEventListener('click', async () => {
+    if (cities.length === 0) {
+        init();
+        return;
+    }
+    refreshBtn.disabled = true;
+    await loadWeather(cities[activeIndex]);
+    refreshBtn.disabled = false;
+});
 
 async function init() {
     const saved = loadState();
