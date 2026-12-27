@@ -80,7 +80,17 @@ function getPosition() {
             reject(new Error('Геолокация не поддерживается'));
             return;
         }
-        navigator.geolocation.getCurrentPosition(resolve, reject);
+        const timer = setTimeout(() => reject(new Error('Нет ответа')), 10000);
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                clearTimeout(timer);
+                resolve(position);
+            },
+            (err) => {
+                clearTimeout(timer);
+                reject(err);
+            }
+        );
     });
 }
 

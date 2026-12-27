@@ -265,7 +265,11 @@ body {
     }
 
     .days {
-        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .day {
+        padding: 15px 10px;
     }
 }
 
