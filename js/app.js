@@ -226,6 +226,7 @@ function renderTabs() {
 function selectCity(index) {
     if (index === activeIndex) return;
     activeIndex = index;
+    saveState(cities, activeIndex);
     renderTabs();
     loadWeather(cities[activeIndex]);
 }
@@ -235,6 +236,7 @@ function removeCity(index) {
     if (activeIndex >= index) {
         activeIndex = Math.max(activeIndex - 1, 0);
     }
+    saveState(cities, activeIndex);
     renderTabs();
     loadWeather(cities[activeIndex]);
 }
@@ -242,6 +244,7 @@ function removeCity(index) {
 function addCity(city) {
     cities.push(city);
     activeIndex = cities.length - 1;
+    saveState(cities, activeIndex);
     renderTabs();
     loadWeather(city);
 }
@@ -249,6 +252,15 @@ function addCity(city) {
 addCityBtn.addEventListener('click', openModal);
 
 async function init() {
+    const saved = loadState();
+    if (saved) {
+        cities = saved.cities;
+        activeIndex = saved.activeIndex < cities.length ? saved.activeIndex : 0;
+        renderTabs();
+        loadWeather(cities[activeIndex]);
+        return;
+    }
+
     showLoading();
     try {
         const position = await getPosition();
