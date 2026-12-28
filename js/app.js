@@ -68,8 +68,10 @@ async function loadWeather(city) {
     showLoading();
     try {
         const data = await getWeather(city.lat, city.lon);
+        if (city !== cities[activeIndex]) return;
         renderWeather(city.name, data);
     } catch (err) {
+        if (city !== cities[activeIndex]) return;
         showError('Не удалось загрузить прогноз. Проверьте подключение к интернету');
     }
 }
