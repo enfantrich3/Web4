@@ -6,9 +6,9 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(180deg, #6fb1fc 0%, #a8d4ff 100%);
+    background: linear-gradient(180deg, #b8e6c9 0%, #e4f5e9 100%);
     min-height: 100vh;
-    color: #1f2d3d;
+    color: #24382c;
 }
 
 .hidden {
@@ -17,23 +17,25 @@ body {
 
 .header {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
+    gap: 12px;
     max-width: 1000px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 30px 20px 25px;
 }
 
 .header__title {
-    font-size: 32px;
-    color: #fff;
+    font-size: 52px;
+    color: #2f6b4a;
+    letter-spacing: 2px;
 }
 
 .btn {
     padding: 10px 18px;
     border: none;
     border-radius: 8px;
-    background-color: #2f6fd6;
+    background-color: #4f9a6d;
     color: #fff;
     font-size: 16px;
     cursor: pointer;
@@ -41,7 +43,7 @@ body {
 }
 
 .btn:hover {
-    background-color: #2459b0;
+    background-color: #3f835a;
 }
 
 .btn:disabled {
@@ -51,20 +53,20 @@ body {
 
 .btn--add {
     background-color: #fff;
-    color: #2f6fd6;
+    color: #3f835a;
 }
 
 .btn--add:hover {
-    background-color: #e6efff;
+    background-color: #eaf7ef;
 }
 
 .btn--secondary {
-    background-color: #d9dee5;
-    color: #1f2d3d;
+    background-color: #dde8e1;
+    color: #24382c;
 }
 
 .btn--secondary:hover {
-    background-color: #c4cbd5;
+    background-color: #c8d8ce;
 }
 
 .main {
@@ -91,7 +93,7 @@ body {
 .tabs__item {
     padding: 8px 16px;
     border-radius: 20px;
-    background-color: rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.5);
     white-space: nowrap;
     cursor: pointer;
 }
@@ -105,7 +107,7 @@ body {
     margin-left: 8px;
     border: none;
     background: none;
-    color: #8a96a3;
+    color: #8aa293;
     font-size: 16px;
     cursor: pointer;
 }
@@ -142,7 +144,7 @@ body {
 .day {
     padding: 20px;
     border-radius: 12px;
-    background-color: #eef5ff;
+    background-color: #eef8f2;
     text-align: center;
 }
 
@@ -162,7 +164,7 @@ body {
 }
 
 .day__desc {
-    color: #5a6878;
+    color: #5b7465;
 }
 
 .modal {
@@ -196,14 +198,14 @@ body {
 .city-form__input {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid #c4cbd5;
+    border: 1px solid #c8d8ce;
     border-radius: 8px;
     font-size: 16px;
 }
 
 .city-form__input:focus {
     outline: none;
-    border-color: #2f6fd6;
+    border-color: #5fae7f;
 }
 
 .city-form__input--error,
@@ -226,7 +228,7 @@ body {
     max-height: 200px;
     overflow-y: auto;
     list-style: none;
-    border: 1px solid #c4cbd5;
+    border: 1px solid #c8d8ce;
     border-radius: 8px;
     background-color: #fff;
     z-index: 10;
@@ -238,7 +240,7 @@ body {
 }
 
 .suggestions__item:hover {
-    background-color: #eef5ff;
+    background-color: #eef8f2;
 }
 
 .city-form__buttons {
@@ -248,7 +250,7 @@ body {
 
 @media (max-width: 768px) {
     .header__title {
-        font-size: 26px;
+        font-size: 42px;
     }
 
     .tabs {
@@ -279,7 +281,7 @@ body {
     }
 
     .header__title {
-        font-size: 22px;
+        font-size: 34px;
     }
 
     .btn {
